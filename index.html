@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Muhammad Usman Aslam — CV</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0f1117;
+      --paper: #f5f0e8;
+      --accent: #c84b31;
+      --accent2: #2563a8;
+      --muted: #6b6457;
+      --line: #d8d0c0;
+      --card: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 60px 40px 50px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.12;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 160px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: var(--accent2);
+      opacity: 0.1;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 38px;
+      color: white;
+      flex-shrink: 0;
+      border: 3px solid rgba(255,255,255,0.15);
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-text { position: relative; z-index: 1; }
+
+    .header-text h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(28px, 5vw, 48px);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .header-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: rgba(245,240,232,0.65);
+      text-decoration: none;
+      border: 1px solid rgba(245,240,232,0.2);
+      padding: 4px 10px;
+      border-radius: 20px;
+      transition: all 0.25s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .header-links a:hover {
+      color: var(--paper);
+      border-color: var(--accent);
+      background: rgba(200,75,49,0.15);
+      transform: translateY(-1px);
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+
+    nav a {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 14px 22px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: rgba(200,75,49,0.04);
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 0;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    .main-col { padding-right: 48px; }
+    .side-col { border-left: 1px solid var(--line); padding-left: 36px; }
+
+    /* ── SECTION TITLES ── */
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      color: var(--ink);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    section { margin-bottom: 52px; }
+
+    /* ── ABOUT ── */
+    .about-text {
+      font-size: 15.5px;
+      color: #333;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    .about-text strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-item {
+      margin-bottom: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .exp-role {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .exp-company {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--accent2);
+      margin-top: 2px;
+    }
+
+    .exp-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+      background: var(--paper);
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+    }
+
+    .exp-bullets {
+      margin-top: 8px;
+      padding-left: 16px;
+      color: #444;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .exp-bullets li { margin-bottom: 4px; }
+
+    /* ── PROJECTS ── */
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transition: transform 0.25s ease;
+      transform-origin: bottom;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(200,75,49,0.08);
+      transform: translateY(-2px);
+    }
+
+    .project-card:hover::before { transform: scaleY(1); }
+
+    .project-card h4 {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .project-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── SIDE COLUMN ── */
+    .side-section { margin-bottom: 40px; }
+
+    .side-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    /* Education */
+    .edu-item { margin-bottom: 18px; }
+    .edu-degree {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+    .edu-school {
+      font-size: 13px;
+      color: var(--accent2);
+      margin-top: 2px;
+    }
+    .edu-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Skills */
+    .skill-group { margin-bottom: 16px; }
+    .skill-group-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+    .tag:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+      cursor: default;
+    }
+
+    /* Achievements */
+    .achievement-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .achievement-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Certs */
+    .cert-item {
+      font-size: 13px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+    }
+    .cert-item:last-child { border-bottom: none; }
+    .cert-item::before {
+      content: '✓';
+      width: 18px;
+      height: 18px;
+      background: var(--accent2);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Contact */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .contact-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .contact-item a {
+      color: var(--accent2);
+      text-decoration: none;
+      word-break: break-all;
+      transition: color 0.2s;
+    }
+    .contact-item a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid var(--line);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 720px) {
+      header { grid-template-columns: 1fr; text-align: center; }
+      .avatar { margin: 0 auto; }
+      .header-links { justify-content: center; }
+      main { grid-template-columns: 1fr; padding: 32px 16px; }
+      .main-col { padding-right: 0; margin-bottom: 40px; }
+      .side-col { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 36px; }
+    }
+
+    /* Fade-in animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    header, nav, main {
+      animation: fadeUp 0.5s ease both;
+    }
+    nav  { animation-delay: 0.1s; }
+    main { animation-delay: 0.2s; }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="avatar">MA</div>
+  <div class="header-text">
+    <p class="tagline">Computer Engineer · Embedded Systems · Educator</p>
+    <h1>Muhammad<br>Usman Aslam</h1>
+    <div class="header-links">
+      <a href="mailto:uxman4321@gmail.com">✉ uxman4321@gmail.com</a>
+      <a href="tel:+923181549671">📞 +92 318 1549671</a>
+      <a href="https://www.linkedin.com/in/muhammad-usman-aslam-00080b27b/" target="_blank">in LinkedIn</a>
+      <a href="https://github.com/Muhammad-UsmanAslam" target="_blank">⌥ GitHub</a>
+    </div>
+  </div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#education">Education</a>
+  <a href="#skills">Skills</a>
+  <a href="#achievements">Awards</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- ══ MAIN ══ -->
+<main>
+
+  <!-- LEFT COLUMN -->
+  <div class="main-col">
+
+    <section id="about">
+      <p class="section-label">Introduction</p>
+      <h2 class="section-title">About Me</h2>
+      <p class="about-text">
+        I'm a <strong>motivated Computer Engineering student</strong> currently in my final semester at the Institute of Space Technology, Islamabad. I have a strong passion for technology, with hands-on experience across <strong>embedded systems, project management, graphic design, and education</strong>. I enjoy bridging the gap between hardware and software to build practical, real-world solutions.
+      </p>
+    </section>
+
+    <section id="experience">
+      <p class="section-label">Career History</p>
+      <h2 class="section-title">Work Experience</h2>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Computer Teacher</div>
+            <div class="exp-company">Excellence Beacon Academy</div>
+          </div>
+          <span class="exp-date">Oct 2024 – Present</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Teach computer science to intermediate and matric level students.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Embedded Systems Intern</div>
+            <div class="exp-company">Barqi Labs</div>
+          </div>
+          <span class="exp-date">Jul 2024 – Sep 2024</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Gained foundational knowledge and practical experience in embedded systems development.</li>
+          <li>Worked with microcontrollers and embedded software for real-world applications.</li>
+          <li>Assisted in designing and testing hardware components for embedded systems.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Junior Project Manager</div>
+            <div class="exp-company">Tower One</div>
+          </div>
+          <span class="exp-date">May 2023 – Jan 2024</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Gained hands-on experience overseeing tasks and ensuring timely on-site completion.</li>
+          <li>Coordinated with teams to manage project resources, prioritize tasks, and mitigate risks.</li>
+          <li>Developed strong organizational and communication skills in a fast-paced environment.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Volunteer Intern</div>
+            <div class="exp-company">Islamabad Traffic Police</div>
+          </div>
+          <span class="exp-date">Aug 2023 – Sep 2023</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Observed governmental operations and public interactions in a law enforcement context.</li>
+          <li>Applied graphic design skills to create presentations for the department.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">AI Image Labeler</div>
+            <div class="exp-company">Freelance / Academic Project</div>
+          </div>
+          <span class="exp-date">Apr 2023 – May 2023</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Annotated over 3,500 images to build a training dataset for an AI model under senior supervision.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <section id="projects">
+      <p class="section-label">Built & Designed</p>
+      <h2 class="section-title">Projects</h2>
+
+      <div class="project-card">
+        <h4>🏠 Home Automation System</h4>
+        <p>Developed a home automation system using embedded systems, enabling wireless control of lights and appliances via a mobile app — improving convenience and energy efficiency.</p>
+      </div>
+
+      <div class="project-card">
+        <h4>💡 Smart Light Automation System</h4>
+        <p>Built an automatic lighting system using Arduino Uno that turns lights on/off based on ambient light levels, enhancing energy efficiency.</p>
+      </div>
+
+      <div class="project-card">
+        <h4>🔧 ATmega328P Controller Board</h4>
+        <p>Designed and assembled a custom controller board using the ATmega328P microcontroller, optimized for efficient control and processing in embedded systems.</p>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div class="side-col">
+
+    <div class="side-section" id="education">
+      <p class="side-title">Education</p>
+
+      <div class="edu-item">
+        <div class="edu-degree">B.Sc. Computer Engineering</div>
+        <div class="edu-school">Institute of Space Technology</div>
+        <div class="edu-date">Sep 2022 – Oct 2026</div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-degree">Intermediate in Computer Science</div>
+        <div class="edu-school">Punjab College Quaid Campus</div>
+        <div class="edu-date">Aug 2020 – Sep 2022</div>
+      </div>
+    </div>
+
+    <div class="side-section" id="skills">
+      <p class="side-title">Skills</p>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Technical</div>
+        <div class="skill-tags">
+          <span class="tag">Embedded Systems</span>
+          <span class="tag">Microcontrollers</span>
+          <span class="tag">Circuit Design</span>
+          <span class="tag">Arduino</span>
+          <span class="tag">Project Mgmt</span>
+          <span class="tag">Image Labeling</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Tools</div>
+        <div class="skill-tags">
+          <span class="tag">Proteus</span>
+          <span class="tag">AutoCAD</span>
+          <span class="tag">Canva</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Soft Skills</div>
+        <div class="skill-tags">
+          <span class="tag">Communication</span>
+          <span class="tag">Team Leadership</span>
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Teaching</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Languages</div>
+        <div class="skill-tags">
+          <span class="tag">English</span>
+          <span class="tag">Urdu</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-section" id="achievements">
+      <p class="side-title">Achievements</p>
+
+      <div class="achievement-item">
+        <div class="achievement-icon">🥈</div>
+        <div>Runner-Up — Speed Wiring<br><span style="color:var(--muted);font-size:12px;">FAST NASCON 2024</span></div>
+      </div>
+      <div class="achievement-item">
+        <div class="achievement-icon">🥉</div>
+        <div>3rd Place — DLD Logic<br><span style="color:var(--muted);font-size:12px;">NUMLOGIC 2024</span></div>
+      </div>
+      <div class="achievement-item">
+        <div class="achievement-icon">🥉</div>
+        <div>3rd Place — Speed Wiring<br><span style="color:var(--muted);font-size:12px;">FAST NASCON 2025</span></div>
+      </div>
+    </div>
+
+    <div class="side-section">
+      <p class="side-title">Certificates</p>
+      <div class="cert-item">Effective Leadership</div>
+      <div class="cert-item">Intro to Cybersecurity Awareness</div>
+      <div class="cert-item">Effective Presentation</div>
+    </div>
+
+    <div class="side-section" id="contact">
+      <p class="side-title">Contact</p>
+
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <a href="mailto:uxman4321@gmail.com">uxman4321@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <span>+92 318 1549671</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <span>Ghouri Town, Islamabad</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">in</div>
+        <a href="https://www.linkedin.com/in/muhammad-usman-aslam-00080b27b/" target="_blank">LinkedIn Profile</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⌥</div>
+        <a href="https://github.com/Muhammad-UsmanAslam" target="_blank">GitHub Profile</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  © 2025 Muhammad Usman Aslam · Computer Engineering Student · IST Islamabad
+</footer>
+
+</body>
+</html>
